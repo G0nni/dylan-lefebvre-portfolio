@@ -62,8 +62,8 @@ export const identite = {
   email: 'd.lefebvre.sn@gmail.com',
   telephone: '06 41 39 85 91',
   telephoneHref: '0641398591',
-  linkedin: 'https://linkedin.com/in/dylan-lefebvre',
-  linkedinLabel: 'linkedin.com/in/dylan-lefebvre',
+  linkedin: 'https://linkedin.com/in/dylan-lefebvre-208949205/',
+  linkedinLabel: 'linkedin.com/in/dylan-lefebvre-208949205',
   devise: 'Maintenir ce qui ne doit jamais tomber.',
 };
 
@@ -134,7 +134,7 @@ export const quetes: Quete[] = [
     periode: '2018 → 2020',
     statut: 'done',
     titre: 'Stages — Initiation terrain',
-    organisation: 'Moune-Micro65 & SoHappy',
+    organisation: 'Mouse-Micro65 & SoHappy',
     taches: [
       'Maintenance informatique & assemblage PC clients',
       'Relation client · Développement web WordPress',
