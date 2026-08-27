@@ -1,0 +1,222 @@
+/* ─────────────────────────────────────────────
+   Tokens & base — portfolio Dylan Lefebvre
+   Direction : parchemin sombre, or + cyan, JdR
+   ───────────────────────────────────────────── */
+
+:root {
+  --bg: #0d0a06;
+  --bg2: #131009;
+  --bg3: #1a1610;
+  --bg4: #211c14;
+
+  --gold: #c9963a;
+  --gold2: #e8b85a;
+  --cyan: #4ecdc4;
+  --amber: #e07b2a;
+  --red: #c44040;
+  --ok: #4a9e5c;
+
+  --text: #cfc3aa;
+  --text-hi: #f0e8d8;
+  --muted: #5a5040;
+
+  --border: rgba(201, 150, 58, 0.15);
+  --border2: rgba(201, 150, 58, 0.07);
+  --cborder: rgba(78, 205, 196, 0.15);
+
+  --font-d: 'Playfair Display', Georgia, serif;
+  --font-m: 'JetBrains Mono', ui-monospace, monospace;
+
+  --shadow: 0 4px 32px rgba(0, 0, 0, 0.4);
+
+  --gutter: 4rem;
+  --gutter-sm: 1.5rem;
+  --nav-h: 64px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--nav-h) + 1rem);
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-m);
+  font-size: 14px;
+  line-height: 1.65;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Grain global. Décoratif, hors du flux et non cliquable. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.5;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* ── Focus clavier visible partout ── */
+:focus-visible {
+  outline: 2px solid var(--gold2);
+  outline-offset: 3px;
+}
+
+/* ── Lien d'évitement ── */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 200;
+  background: var(--gold);
+  color: var(--bg);
+  padding: 0.7rem 1.2rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  transition: top 0.2s;
+}
+.skip-link:focus-visible {
+  top: 1rem;
+}
+
+/* ── Primitives de section ── */
+.section {
+  padding: 6rem var(--gutter);
+  border-top: 1px solid var(--border);
+}
+.section--alt {
+  background: var(--bg2);
+}
+
+.eyebrow {
+  font-size: 0.62rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+.eyebrow::before {
+  content: '§';
+  color: var(--muted);
+  font-family: var(--font-d);
+}
+
+h1 {
+  font-family: var(--font-d);
+  font-weight: 800;
+  font-size: clamp(3.4rem, 6vw, 5.5rem);
+  line-height: 0.93;
+  letter-spacing: -0.025em;
+  color: var(--text-hi);
+  margin-bottom: 1.2rem;
+}
+h1 em {
+  font-style: italic;
+  font-weight: 700;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--gold);
+}
+
+h2 {
+  font-family: var(--font-d);
+  font-weight: 700;
+  font-size: clamp(2rem, 3.5vw, 2.8rem);
+  letter-spacing: -0.02em;
+  color: var(--text-hi);
+  margin-bottom: 3rem;
+}
+h2 em {
+  font-style: italic;
+  color: var(--gold2);
+}
+
+/* ── Boutons ── */
+.btn-primary,
+.btn-ghost {
+  font-family: var(--font-m);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  padding: 0.8rem 2rem;
+  display: inline-block;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+.btn-primary {
+  background: var(--gold);
+  color: var(--bg);
+  font-weight: 500;
+}
+.btn-primary:hover {
+  background: var(--gold2);
+}
+.btn-ghost {
+  border: 1px solid var(--cborder);
+  color: var(--cyan);
+}
+.btn-ghost:hover {
+  border-color: var(--cyan);
+  background: rgba(78, 205, 196, 0.06);
+}
+
+/* ── Révélation au scroll ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 900px) {
+  .section {
+    padding: 4rem var(--gutter-sm);
+  }
+}
+
+/* Sans animation : tout est visible et immobile. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Sans JavaScript, l'observateur ne tourne pas : le contenu reste visible
+   plutôt que bloqué à opacity 0. */
+html:not(.js) .reveal {
+  opacity: 1;
+  transform: none;
+}

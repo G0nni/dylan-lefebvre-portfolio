@@ -1,0 +1,125 @@
+---
+import { identite, heroLore } from '~/data/cv';
+import FicheTerminal from './FicheTerminal.astro';
+---
+
+<section id="hero">
+  <div class="hero-grid" aria-hidden="true"></div>
+  <div class="hero-glow" aria-hidden="true"></div>
+
+  <div class="hero-left">
+    <p class="hero-class-line">
+      Classe&nbsp;: {identite.classe}
+      <span class="lvl-badge">Niv. {identite.niveau}</span>
+    </p>
+
+    <h1>{identite.prenom}<br /><em>{identite.nom}</em></h1>
+
+    <p class="hero-lore">
+      {heroLore.map((l) => <>{l}<br /></>)}
+      <br />
+      <em>«&nbsp;{identite.devise}&nbsp;»</em>
+    </p>
+
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Prendre contact</a>
+      <a href={identite.linkedin} target="_blank" rel="noopener noreferrer" class="btn-ghost">
+        LinkedIn →
+      </a>
+    </div>
+  </div>
+
+  <FicheTerminal />
+</section>
+
+<style>
+  #hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 4rem;
+    padding: var(--nav-h) var(--gutter) 0;
+    position: relative;
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(201, 150, 58, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201, 150, 58, 0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 90% 90% at 50% 50%, black 20%, transparent 100%);
+  }
+
+  .hero-glow {
+    position: absolute;
+    top: 30%;
+    left: -5%;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(201, 150, 58, 0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-left {
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-class-line {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.65rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.4rem;
+  }
+  .hero-class-line::before {
+    content: '⬡';
+    font-size: 0.8rem;
+  }
+
+  .lvl-badge {
+    background: rgba(201, 150, 58, 0.12);
+    border: 1px solid rgba(201, 150, 58, 0.3);
+    color: var(--gold);
+    padding: 0.15rem 0.55rem;
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+  }
+
+  .hero-lore {
+    font-size: 0.82rem;
+    color: var(--muted);
+    max-width: 400px;
+    line-height: 1.8;
+    margin-bottom: 2.5rem;
+    border-left: 2px solid var(--border);
+    padding-left: 1.2rem;
+  }
+  .hero-lore em {
+    font-style: italic;
+    color: var(--gold2);
+    font-family: var(--font-d);
+    font-size: 0.9rem;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  @media (max-width: 900px) {
+    #hero {
+      grid-template-columns: 1fr;
+      min-height: auto;
+      padding: calc(var(--nav-h) + 2.5rem) var(--gutter-sm) 3rem;
+      gap: 2.5rem;
+    }
+  }
+</style>

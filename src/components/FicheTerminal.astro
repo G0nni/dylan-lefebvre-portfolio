@@ -1,0 +1,170 @@
+---
+import { identite, statsTerminal, traits } from '~/data/cv';
+
+const pips = Array.from({ length: identite.niveauMax }, (_, i) => i < identite.niveau);
+---
+
+<!-- Décoratif : le même contenu est disponible en clair dans les sections plus bas. -->
+<div class="terminal" aria-hidden="true">
+  <div class="term-bar">
+    <span class="tdot"></span><span class="tdot"></span><span class="tdot"></span>
+    <span class="term-title">grimoire.sh — fiche_personnage</span>
+  </div>
+
+  <div class="term-body">
+    <div class="tl"><span class="tp">$</span><span class="tc">load character --id=lefebvre.dylan</span></div>
+    <span class="tb"></span>
+    <span class="to"><span class="tg">✓</span> Fiche chargée avec succès</span>
+    <span class="tb"></span>
+    <span class="to"><span class="tk">CLASSE&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="tv">{identite.metier}</span></span>
+    <span class="to"><span class="tk">SPÉC.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="tv">{identite.specialite}</span></span>
+    <span class="to">
+      <span class="tk">NIVEAU&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="tv">{identite.niveau}</span>&nbsp;&nbsp;
+      {pips.map((on) => <span class={on ? 'pip-on' : 'pip-off'}>⬡</span>)}
+    </span>
+    <span class="to"><span class="tk">GUILDE&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="tv">{identite.guilde}</span></span>
+    <span class="to"><span class="tk">BASE&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="tv">{identite.base}</span></span>
+    <span class="tb"></span>
+
+    <div class="tl"><span class="tp">$</span><span class="tc">show stats</span></div>
+    <span class="tb"></span>
+    {
+      statsTerminal.map((s) => (
+        <div class="tstat">
+          <span class="tstat-name">{s.nom}</span>
+          <div class="tstat-bar">
+            <div class="tstat-fill" style={`--fill:${s.fill}%`} />
+          </div>
+          <span class="tstat-score">{s.score}</span>
+        </div>
+      ))
+    }
+    <span class="tb"></span>
+
+    <div class="tl"><span class="tp">$</span><span class="tc">list traits</span></div>
+    {traits.map((t) => <span class="to"><span class="tr">◆</span> {t}</span>)}
+    <span class="tb"></span>
+    <div class="tl"><span class="tp">$</span><span class="cursor"></span></div>
+  </div>
+</div>
+
+<style>
+  .terminal {
+    position: relative;
+    z-index: 1;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+  }
+
+  .term-bar {
+    background: var(--bg3);
+    padding: 0.65rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .tdot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+  }
+  .tdot:nth-child(1) { background: var(--red); }
+  .tdot:nth-child(2) { background: var(--amber); }
+  .tdot:nth-child(3) { background: var(--ok); }
+  .term-title {
+    margin: 0 auto;
+    font-size: 0.66rem;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+  }
+
+  .term-body {
+    padding: 1.4rem;
+    font-size: 0.76rem;
+    line-height: 2;
+  }
+  .tl { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+  .tp { color: var(--gold); user-select: none; }
+  .tc { color: var(--text-hi); }
+  .to { color: var(--muted); padding-left: 1rem; display: block; }
+  .tk { color: var(--cyan); }
+  .tv { color: var(--gold2); }
+  .tg { color: var(--ok); }
+  .tr { color: var(--amber); }
+  .tb { height: 0.5rem; display: block; }
+  .pip-on { color: var(--ok); }
+  .pip-off { color: var(--bg4); }
+
+  .tstat {
+    padding-left: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin: 0.1rem 0;
+  }
+  .tstat-name {
+    color: var(--cyan);
+    width: 100px;
+    font-size: 0.7rem;
+    flex-shrink: 0;
+  }
+  .tstat-bar {
+    flex: 1;
+    height: 3px;
+    background: var(--bg4);
+    position: relative;
+    overflow: hidden;
+  }
+  .tstat-fill {
+    position: absolute;
+    inset: 0 auto 0 0;
+    height: 100%;
+    background: var(--gold);
+    width: 0;
+    transition: width 1.2s ease;
+  }
+  .tstat-fill.is-filled,
+  html:not(.js) .tstat-fill {
+    width: var(--fill);
+  }
+  .tstat-score {
+    color: var(--gold2);
+    font-size: 0.7rem;
+    width: 24px;
+    text-align: right;
+    flex-shrink: 0;
+  }
+
+  .cursor {
+    display: inline-block;
+    width: 7px;
+    height: 0.9em;
+    background: var(--gold);
+    vertical-align: middle;
+    animation: blink 1s step-end infinite;
+  }
+  @keyframes blink {
+    50% { opacity: 0; }
+  }
+
+  @media (max-width: 900px) {
+    .terminal { display: none; }
+  }
+</style>
+
+<script>
+  // Remplissage des jauges après le chargement, pour que l'animation soit vue.
+  const remplir = () => {
+    document.querySelectorAll<HTMLElement>('.tstat-fill').forEach((el) => {
+      el.classList.add('is-filled');
+    });
+  };
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    remplir();
+  } else {
+    window.addEventListener('load', () => setTimeout(remplir, 600));
+  }
+</script>

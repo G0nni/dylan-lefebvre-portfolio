@@ -1,0 +1,131 @@
+---
+import { identite, rolls } from '~/data/cv';
+
+const annee = new Date().getFullYear();
+---
+
+<footer>
+  <span>© {annee} {identite.prenom} {identite.nom}</span>
+  <span class="foot-role">Systèmes &amp; Réseaux · Cybersécurité</span>
+  <button class="d20-btn" type="button" id="d20-btn">⬡ Lancer le d20</button>
+</footer>
+
+<!-- aria-live : le résultat du jet est annoncé aux lecteurs d'écran. -->
+<div class="d20-toast" id="d20-toast" role="status" aria-live="polite">
+  <span class="d20-nat" id="d20-nat"></span>
+  <span id="d20-msg"></span>
+</div>
+
+<script type="application/json" id="d20-data" set:html={JSON.stringify(rolls)} is:inline />
+
+<style>
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 1.8rem var(--gutter);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    font-size: 0.67rem;
+    color: var(--muted);
+    background: var(--bg2);
+  }
+  .foot-role {
+    color: var(--muted);
+  }
+
+  .d20-btn {
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-family: var(--font-m);
+    font-size: 0.67rem;
+    letter-spacing: 0.1em;
+    padding: 0.4rem 0.9rem;
+    cursor: pointer;
+    transition: border-color 0.2s, color 0.2s;
+    user-select: none;
+  }
+  .d20-btn:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  .d20-toast {
+    position: fixed;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--bg3);
+    border: 1px solid var(--gold);
+    color: var(--text);
+    font-family: var(--font-m);
+    font-size: 0.82rem;
+    padding: 1.2rem 2rem;
+    box-shadow: var(--shadow);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s, transform 0.3s;
+    z-index: 10000;
+    text-align: center;
+    min-width: 300px;
+    max-width: min(420px, calc(100vw - 2rem));
+    line-height: 1.5;
+  }
+  .d20-toast.is-shown {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  .d20-nat {
+    font-family: var(--font-d);
+    font-weight: 800;
+    font-size: 1.6rem;
+    display: block;
+    margin-bottom: 0.4rem;
+    color: var(--gold2);
+  }
+  .d20-nat.crit { color: var(--cyan); }
+  .d20-nat.fail { color: var(--red); }
+
+  @media (max-width: 900px) {
+    footer {
+      flex-direction: column;
+      gap: 0.7rem;
+      padding: 1.5rem var(--gutter-sm);
+      text-align: center;
+    }
+  }
+</style>
+
+<script>
+  interface Roll {
+    nat: string;
+    variante: '' | 'crit' | 'fail';
+    message: string;
+  }
+
+  const source = document.getElementById('d20-data');
+  const bouton = document.getElementById('d20-btn');
+  const toast = document.getElementById('d20-toast');
+  const natEl = document.getElementById('d20-nat');
+  const msgEl = document.getElementById('d20-msg');
+
+  if (source && bouton && toast && natEl && msgEl) {
+    const rolls: Roll[] = JSON.parse(source.textContent ?? '[]');
+    let minuteur: ReturnType<typeof setTimeout>;
+
+    bouton.addEventListener('click', () => {
+      const r = rolls[Math.floor(Math.random() * rolls.length)];
+      if (!r) return;
+
+      natEl.textContent = r.nat;
+      natEl.className = `d20-nat ${r.variante}`;
+      msgEl.textContent = r.message;
+
+      toast.classList.add('is-shown');
+      clearTimeout(minuteur);
+      minuteur = setTimeout(() => toast.classList.remove('is-shown'), 4000);
+    });
+  }
+</script>

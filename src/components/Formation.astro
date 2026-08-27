@@ -1,0 +1,83 @@
+---
+import { formations } from '~/data/cv';
+---
+
+<section id="formation" class="section section--alt">
+  <p class="eyebrow">Arbre de compétences</p>
+  <h2>Formation <em>&amp; maîtrises</em></h2>
+
+  <ul class="edu-grid">
+    {
+      formations.map((f, i) => (
+        <li class="edu-card reveal" data-reveal data-reveal-delay={i * 70}>
+          <p class="edu-year">{f.annees}</p>
+          <h3 class="edu-title">
+            {f.intitule}
+            {f.precision && (
+              <>
+                <br />
+                {f.precision}
+              </>
+            )}
+          </h3>
+          <p class="edu-school">{f.ecole}</p>
+          {f.mention && <span class="mastery">◆ {f.mention}</span>}
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  /* Grille "carrelage" : le gap laisse voir le fond, ce qui dessine les filets. */
+  .edu-grid {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  .edu-card {
+    background: var(--bg);
+    padding: 1.8rem;
+    transition: opacity 0.5s ease, transform 0.5s ease, background 0.2s;
+  }
+  .edu-card:hover {
+    background: var(--bg2);
+  }
+
+  .edu-year {
+    font-size: 0.6rem;
+    letter-spacing: 0.14em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 0.6rem;
+  }
+  .edu-title {
+    font-family: var(--font-d);
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--text-hi);
+    margin-bottom: 0.25rem;
+    line-height: 1.35;
+  }
+  .edu-school {
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-bottom: 0.8rem;
+  }
+  .mastery {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: 0.58rem;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--gold2);
+    border: 1px solid rgba(201, 150, 58, 0.3);
+    background: rgba(201, 150, 58, 0.07);
+    padding: 0.18rem 0.6rem;
+  }
+</style>

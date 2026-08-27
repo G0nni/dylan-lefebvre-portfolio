@@ -1,0 +1,150 @@
+---
+import { quetes } from '~/data/cv';
+---
+
+<section id="quetes" class="section">
+  <p class="eyebrow">Journal de bord</p>
+  <h2>Quêtes <em>accomplies</em></h2>
+
+  <ol class="timeline">
+    {
+      quetes.map((q, i) => (
+        <li class="quest-item reveal" data-reveal data-reveal-delay={i * 90}>
+          <div class="quest-meta">
+            <span class="quest-date">{q.periode}</span>
+            <span class={`quest-badge quest-badge--${q.statut}`}>
+              {q.statut === 'active' ? 'Quête active' : '◆ Accomplie'}
+            </span>
+          </div>
+          <h3 class="quest-title">{q.titre}</h3>
+          <p class="quest-org">{q.organisation}</p>
+          <ul class="quest-list">
+            {q.taches.map((t) => (
+              <li>{t}</li>
+            ))}
+          </ul>
+        </li>
+      ))
+    }
+  </ol>
+</section>
+
+<style>
+  .timeline {
+    position: relative;
+    padding-left: 2.5rem;
+    list-style: none;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 8px;
+    bottom: 8px;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+  }
+
+  .quest-item {
+    position: relative;
+    margin-bottom: 3.5rem;
+    transform: translateX(-16px);
+  }
+  .quest-item.is-visible {
+    transform: translateX(0);
+  }
+  html:not(.js) .quest-item {
+    transform: none;
+  }
+  .quest-item:last-child {
+    margin-bottom: 0;
+  }
+  /* Losange sur la ligne de temps : contour + cœur plein. */
+  .quest-item::before,
+  .quest-item::after {
+    content: '';
+    position: absolute;
+    transform: rotate(45deg);
+  }
+  .quest-item::before {
+    left: -2.9rem;
+    top: 0.4rem;
+    width: 9px;
+    height: 9px;
+    border: 1px solid var(--gold);
+    background: var(--bg);
+  }
+  .quest-item::after {
+    left: -2.68rem;
+    top: 0.62rem;
+    width: 5px;
+    height: 5px;
+    background: var(--gold);
+  }
+
+  .quest-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-bottom: 0.4rem;
+    flex-wrap: wrap;
+  }
+  .quest-date {
+    font-size: 0.63rem;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+  .quest-badge {
+    font-size: 0.58rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.15rem 0.6rem;
+    border: 1px solid;
+  }
+  .quest-badge--active {
+    color: var(--cyan);
+    border-color: var(--cborder);
+    background: rgba(78, 205, 196, 0.06);
+  }
+  .quest-badge--done {
+    color: var(--gold);
+    border-color: var(--border);
+    background: rgba(201, 150, 58, 0.06);
+  }
+
+  .quest-title {
+    font-family: var(--font-d);
+    font-weight: 700;
+    font-size: 1.15rem;
+    color: var(--text-hi);
+    margin-bottom: 0.15rem;
+  }
+  .quest-org {
+    font-size: 0.72rem;
+    color: var(--cyan);
+    margin-bottom: 0.9rem;
+  }
+
+  .quest-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+  .quest-list li {
+    font-size: 0.78rem;
+    color: var(--muted);
+    padding-left: 1.2rem;
+    position: relative;
+    line-height: 1.5;
+  }
+  .quest-list li::before {
+    content: '◆';
+    position: absolute;
+    left: 0;
+    top: 0.48rem;
+    color: var(--gold);
+    font-size: 0.42rem;
+  }
+</style>

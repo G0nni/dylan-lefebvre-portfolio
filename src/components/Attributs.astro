@@ -1,0 +1,120 @@
+---
+import { attributs } from '~/data/cv';
+---
+
+<section id="attributs" class="section section--alt">
+  <p class="eyebrow">Fiche de compétences</p>
+  <h2>Attributs <em>&amp; sorts maîtrisés</em></h2>
+
+  <ul class="attrs-grid">
+    {
+      attributs.map((a, i) => (
+        <li class="attr-card reveal" data-reveal data-reveal-delay={i * 70}>
+          <div class="attr-head">
+            <span class="attr-label">{a.label}</span>
+            <span class="attr-score">{a.score}</span>
+          </div>
+          <div class="attr-bar">
+            <div class="attr-bar-fill" style={`--fill:${a.fill}%`} />
+          </div>
+          <ul class="tags">
+            {a.tags.map((t) => (
+              <li class="tag">{t}</li>
+            ))}
+          </ul>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  .attrs-grid {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .attr-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    padding: 1.5rem;
+    position: relative;
+    overflow: hidden;
+    transition:
+      opacity 0.5s ease,
+      transform 0.5s ease,
+      border-color 0.2s;
+  }
+  .attr-card::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+  }
+  .attr-card:hover {
+    border-color: rgba(201, 150, 58, 0.3);
+  }
+  .attr-card:hover::before {
+    transform: scaleX(1);
+  }
+
+  .attr-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 0.8rem;
+  }
+  .attr-label {
+    font-family: var(--font-d);
+    font-style: italic;
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--text-hi);
+  }
+  .attr-score {
+    font-family: var(--font-d);
+    font-weight: 800;
+    font-size: 1.6rem;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .attr-bar {
+    height: 3px;
+    background: var(--bg3);
+    margin-bottom: 1rem;
+    overflow: hidden;
+  }
+  /* La jauge se remplit quand la carte devient visible. */
+  .attr-bar-fill {
+    height: 100%;
+    width: 0;
+    background: var(--gold);
+    transition: width 1s ease 0.3s;
+  }
+  .attr-card.is-visible .attr-bar-fill,
+  html:not(.js) .attr-bar-fill {
+    width: var(--fill);
+  }
+
+  .tags {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .tag {
+    background: var(--bg3);
+    border: 1px solid var(--border2);
+    padding: 0.25rem 0.65rem;
+    font-size: 0.68rem;
+    color: var(--text);
+  }
+</style>
